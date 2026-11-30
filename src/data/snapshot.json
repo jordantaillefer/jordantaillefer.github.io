@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-10-22",
+  "measuredAt": "2026-11-30",
   "pilote": {
     "series": [
       {
@@ -109,20 +109,25 @@
       },
       {
         "month": "2026-10",
-        "commits": 290,
+        "commits": 319,
+        "partial": false
+      },
+      {
+        "month": "2026-11",
+        "commits": 301,
         "partial": true
       }
     ],
-    "totalCommits": 2248,
+    "totalCommits": 2578,
     "categories": {
-      "refactor": 319,
-      "feature": 198,
-      "bugfix": 157
+      "refactor": 336,
+      "feature": 353,
+      "bugfix": 228
     }
   },
   "allProjects": {
-    "repos": 20,
-    "totalCommits": 3572,
+    "repos": 28,
+    "totalCommits": 4953,
     "series": [
       {
         "month": "2025-01",
@@ -231,15 +236,20 @@
       },
       {
         "month": "2026-10",
-        "commits": 384,
+        "commits": 446,
+        "partial": false
+      },
+      {
+        "month": "2026-11",
+        "commits": 1319,
         "partial": true
       }
     ]
   },
   "kauri": {
-    "commits": 931,
-    "specs": 24,
-    "plans": 36,
-    "testFiles": 236
+    "commits": 1527,
+    "specs": 28,
+    "plans": 52,
+    "testFiles": 474
   }
 }

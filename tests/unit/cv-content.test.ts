@@ -8,7 +8,7 @@ describe('contenu du CV', () => {
 
   it('détaille les missions OCTO avec leurs réalisations', () => {
     const octo = cv.experiences.find((e) => e.company === 'OCTO Technology')!;
-    expect(octo.missions.map((m) => m.client)).toEqual(['DITP', 'Maison de luxe', 'DGFiP', 'DGAC', 'Invivo']);
+    expect(octo.missions.map((m) => m.client)).toEqual(['DITP', 'DGFiP', 'DGAC', 'Invivo']);
     for (const mission of octo.missions) {
       expect(mission.context.length).toBeGreaterThan(20);
       expect(mission.highlights.length).toBeGreaterThanOrEqual(2);
@@ -25,6 +25,12 @@ describe('contenu du CV', () => {
   it('pnpm et Turborepo sont deux tags distincts', () => {
     expect(cv.stack).toContain('pnpm');
     expect(cv.stack).toContain('Turborepo');
+  });
+
+  it('aucune mission confidentielle ni détail de sécurité', () => {
+    const content = JSON.stringify(cv.experiences);
+    expect(content).not.toMatch(/luxe/i);
+    expect(content).not.toMatch(/keycloak|accès gérés/i);
   });
 
   it("plus de GIF dans les réalisations", () => {

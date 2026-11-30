@@ -4,13 +4,13 @@ export const site = {
   role: 'Product developer',
   location: 'Limoges',
   status: 'Freelance',
-  headline: ['Je pense le produit.', "L'IA accélère le reste."],
+  headline: ["L'IA comme partenaire.", 'La qualité comme exigence.'],
   intro:
-    "Fullstack TypeScript. Je remonte au vrai problème, je pose l'architecture, et j'utilise l'IA pour livrer vite, sans lâcher la main sur la qualité.",
+    "Développeur fullstack TypeScript, boosté à l'IA. Je remonte au vrai problème, je pose l'architecture, et j'utilise l'IA pour livrer vite, sans lâcher la main sur la qualité.",
   credibility: "9 ans de développement, dont 4 chez OCTO Technology, pour l'État et le privé.",
   now: {
-    text: 'Génération PDF du rapport détaillé de Pilote, dans un worker_thread',
-    since: '2026-10-22',
+    text: 'Kauri, refait de zéro : un coach sportif dans Claude, en test sur TestFlight',
+    since: '2026-11-30',
   },
   contact: {
     email: 'consulting@jordantaillefer.com',
@@ -27,6 +27,6 @@ export const site = {
       "Plusieurs agents relisent en parallèle, puis l'équipe relit avec tout le contexte.",
     ],
     aiInProduct:
-      "L'IA est aussi dans le produit : l'assistant Albert répond aux utilisateurs à partir du centre d'aide, avec des accès gérés en base par profil et un usage mesuré dans Matomo.",
+      "L'IA est aussi dans le produit : l'assistant Albert répond aux utilisateurs à partir du centre d'aide, avec un usage mesuré dans Matomo.",
   },
 } as const;

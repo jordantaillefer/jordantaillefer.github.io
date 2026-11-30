@@ -25,6 +25,14 @@ describe('contenus', () => {
     expect(projects.some((project) => project.id === 'portfolio')).toBe(true);
   });
 
+  it('chaque projet a une ligne courte pour la sidebar du CV', () => {
+    for (const project of projects) expect(project.short.length).toBeLessThanOrEqual(90);
+  });
+
+  it('Kauri ne cite aucune marque ou source de données tierce', () => {
+    expect(JSON.stringify(projects)).not.toMatch(/strava|garmin/i);
+  });
+
   it('pas de téléphone hors du CV', () => {
     const publicContent = JSON.stringify({ site, cases, method, workstation, projects });
     expect(publicContent).not.toMatch(/06\s?49|0649/);

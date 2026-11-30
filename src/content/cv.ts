@@ -40,12 +40,12 @@ export const cv = {
           highlights: [
             'Bibliothèque DSFR retirée en 16 jours : 69 PR, 2 710 classes fr-* → 0, rendu identique vérifié au pixel sur 240 vues, composants partagés 16 → 62.',
             'Emotion supprimée en une journée : 256 fichiers, zéro régression avant la MEP grâce à des E2E qui testent les parcours, pas le CSS.',
-            "Assistant IA Albert : réponses à partir du centre d'aide, accès gérés en base par profil, usage mesuré dans Matomo.",
+            "Assistant IA Albert : réponses à partir du centre d'aide, avec des evals, usage mesuré dans Matomo.",
             'Génération du rapport détaillé en PDF sortie du thread principal (worker_thread, file d’attente) : un export lourd ne bloque plus le serveur.',
             'Payload d’une page Next divisé par près de deux (8,31 Mo → 4,47 Mo) avec un pattern Presenter, sous filet de tests snapshot.',
             'Workflow ticket → PR industrialisé avec Claude Code : TDD, couverture E2E Playwright, revues IA puis humaines.',
           ],
-          stack: ['Next.js', 'React', 'TypeScript', 'tRPC', 'Prisma', 'Keycloak', 'Playwright', 'Matomo'],
+          stack: ['Next.js', 'React', 'TypeScript', 'tRPC', 'Prisma', 'Playwright', 'Matomo'],
         },
       ],
     },
@@ -66,17 +66,6 @@ export const cv = {
             'Direction adaptée aux évolutions demandées, en Lean.',
           ],
           stack: ['Next.js', 'React', 'TypeScript', 'Jest', 'Prisma', 'Scalingo'],
-        },
-        {
-          client: 'Maison de luxe',
-          period: '2023',
-          context: 'Remplacement complet du site marchand.',
-          highlights: [
-            "Plan d'amélioration du front et du back défini.",
-            'User stories affinées avec le client, en lien avec des équipes hors de France.',
-            'Premières briques livrées pour démontrer les améliorations.',
-          ],
-          stack: ['Next.js', 'NestJS', 'Prisma', 'GitLab CI'],
         },
         {
           client: 'DGFiP',
@@ -104,7 +93,7 @@ export const cv = {
           client: 'Invivo',
           period: 'juin 2019 – déc. 2021',
           context: "Plateforme d'achat des agriculteurs affiliés aux coopératives ; dispositif de 6 équipes.",
-          role: "Tech lead d'une équipe de 6.",
+          role: "Arrivé consultant, puis tech lead d'une équipe de 6.",
           highlights: [
             "La majorité des fonctionnalités après l'ajout au panier.",
             'Design system Storybook et monorepo Lerna mis en place.',

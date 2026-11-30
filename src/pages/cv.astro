@@ -113,7 +113,7 @@ const contacts = [
             projects.map((project) => (
               <div class="side-project">
                 <b>{project.name}</b>
-                <span>{project.pitch}</span>
+                <span>{project.short}</span>
                 {project.id === 'kauri' && (
                   <span class="muted">
                     {snapshot.kauri.commits} commits · {snapshot.kauri.specs} specs · {snapshot.kauri.testFiles} fichiers de tests
