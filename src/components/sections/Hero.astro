@@ -3,15 +3,28 @@ import { site } from '../../content/site';
 import { cases } from '../../content/cases';
 import { formatDay, formatMonth, growth, snapshot } from '../../data/snapshot';
 
-const dsfr = cases.find((study) => study.id === 'dsfr')!;
 const emotion = cases.find((study) => study.id === 'emotion')!;
-const metric = (study: typeof dsfr, label: string) => study.metrics.find((m) => m.label === label)!.after;
+const metric = (study: typeof emotion, label: string) => study.metrics.find((m) => m.label === label)!.after;
 
-const stats = [
-  { value: `×${Math.floor(growth.ratio)}`, label: `commits par mois, de 2025 à ${formatMonth(growth.reference.month)}`, color: 'var(--color-fg)' },
-  { value: metric(dsfr, 'Lignes supprimées'), label: 'lignes supprimées en retirant la bibliothèque DSFR', color: 'var(--color-blue)' },
-  { value: metric(dsfr, 'Vues comparées au pixel'), label: 'vues comparées au pixel pour ne rien casser', color: 'var(--color-amber)' },
-  { value: metric(emotion, 'Fichiers modifiés'), label: 'fichiers migrés en une journée, zéro régression avant la MEP', color: 'var(--color-accent-from)' },
+const groups = [
+  {
+    id: 'pilote',
+    title: 'Pilote',
+    tag: 'en mission',
+    stats: [
+      { value: `×${Math.floor(growth.ratio)}`, label: `commits par mois, de 2025 à ${formatMonth(growth.reference.month)}`, color: 'var(--color-fg)' },
+      { value: metric(emotion, 'Fichiers modifiés'), label: 'fichiers migrés en une journée, zéro régression avant la MEP', color: 'var(--color-blue)' },
+    ],
+  },
+  {
+    id: 'kauri',
+    title: 'Kauri',
+    tag: 'mon produit',
+    stats: [
+      { value: String(snapshot.kauri.commits), label: 'commits depuis mai 2026, refait de zéro', color: 'var(--color-amber)' },
+      { value: '9 000+', label: 'tests automatisés, sur un serveur MCP et deux apps', color: 'var(--color-accent-from)' },
+    ],
+  },
 ];
 ---
 
@@ -33,19 +46,24 @@ const stats = [
       </div>
     </div>
 
-    <aside class="stats rise" style="--d:340ms" aria-label="Chiffres clés de Pilote">
-      <p class="label stats-label">Pilote, en chiffres</p>
-      <div class="stats-grid">
-        {
-          stats.map((stat) => (
-            <div class="stat">
-              <strong style={`color:${stat.color}`}>{stat.value}</strong>
-              <span>{stat.label}</span>
+    <aside class="stats rise" style="--d:340ms" aria-label="Chiffres clés de Pilote et de Kauri">
+      <p class="label stats-label">Deux preuves, en chiffres</p>
+      {
+        groups.map((group) => (
+          <div class="stats-group">
+            <p class="group-title"><a href={`#${group.id}`}>{group.title}</a><span>{group.tag}</span></p>
+            <div class="stats-grid">
+              {group.stats.map((stat) => (
+                <div class="stat">
+                  <strong style={`color:${stat.color}`}>{stat.value}</strong>
+                  <span>{stat.label}</span>
+                </div>
+              ))}
             </div>
-          ))
-        }
-      </div>
-      <p class="stats-foot">Commits du dépôt Pilote, mesuré le {formatDay(snapshot.measuredAt)}.</p>
+          </div>
+        ))
+      }
+      <p class="stats-foot">Commits des dépôts Pilote et Kauri, mesuré le {formatDay(snapshot.measuredAt)}.</p>
     </aside>
   </div>
 </section>
@@ -66,7 +84,12 @@ const stats = [
 
   .stats { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-xl); padding: 22px; box-shadow: var(--shadow-card); }
   .stats-label { color: var(--color-fg-dim); }
-  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .stats-group { margin-top: 14px; }
+  .group-title { display: flex; align-items: baseline; gap: 8px; font: 700 15px var(--font-display); }
+  .group-title a { color: var(--color-fg); text-decoration: none; }
+  .group-title a:hover { text-decoration: underline; }
+  .group-title span { font: 500 12px var(--font-body); color: var(--color-fg-dim); }
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
   .stat { background: var(--color-raise); border-radius: var(--radius-md); padding: 14px; }
   .stat strong { display: block; font: 700 28px/1 var(--font-display); letter-spacing: var(--tracking-display-tight); }
   .stat span { display: block; margin-top: 6px; font-size: 12.5px; line-height: 1.4; color: var(--color-fg-2); }

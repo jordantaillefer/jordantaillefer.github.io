@@ -1,0 +1,140 @@
+---
+import { site } from '../../content/site';
+import { snapshot } from '../../data/snapshot';
+
+const { kauri } = site;
+const numbers = [
+  { value: snapshot.kauri.commits, label: 'commits' },
+  { value: snapshot.kauri.specs, label: 'specs de design' },
+  { value: snapshot.kauri.plans, label: "plans d'implémentation" },
+  { value: snapshot.kauri.testFiles, label: 'fichiers de tests' },
+];
+// Chaque réplique apparaît après la précédente ; la carte arrive avec la réponse.
+const delays = [0, 900, 1700];
+---
+
+<section id="kauri" class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="label">Mon produit</p>
+      <h2>Kauri, un coach sportif dans Claude</h2>
+      <p class="section-intro">{kauri.context} {kauri.role}</p>
+    </div>
+
+    <div class="showcase">
+      <div class="chat" data-chat>
+        <p class="chat-bar"><span class="chat-dots" aria-hidden="true"><i></i><i></i><i></i></span>Une conversation avec Claude</p>
+        <ol class="chat-steps">
+          {
+            kauri.chat.map((step, i) => (
+              <li class={`step step-${step.who}`} data-step style={`--t:${delays[i] ?? i * 800}ms`}>
+                {step.who === 'tool' ? <span class="tool">{step.text}</span> : <p>{step.text}</p>}
+                {step.who === 'assistant' && (
+                  <figure class="cover">
+                    <img src={kauri.cover.src} alt={kauri.cover.alt} width="1600" height="1000" loading="lazy" decoding="async" />
+                  </figure>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <aside class="proof">
+        <dl class="numbers">
+          {numbers.map((n) => <div><dt>{n.label}</dt><dd>{n.value}</dd></div>)}
+        </dl>
+        <p class="numbers-foot">Mesurés dans le dépôt le même jour que Pilote.</p>
+        <h3>Ce qui rend Kauri solide</h3>
+        <ul class="credible">{kauri.credibleBecause.map((reason) => <li>{reason}</li>)}</ul>
+        <svg class="archi" viewBox="0 0 300 170" role="img" aria-label="Architecture de Kauri : une API qui sert aussi le serveur MCP, un site web et une app mobile qui partagent schémas et jetons de design.">
+          <g class="box"><rect x="10" y="10" width="84" height="40" rx="10" /><text x="52" y="35">API · MCP</text></g>
+          <g class="box"><rect x="108" y="10" width="84" height="40" rx="10" /><text x="150" y="35">Web</text></g>
+          <g class="box"><rect x="206" y="10" width="84" height="40" rx="10" /><text x="248" y="35">iPhone</text></g>
+          <path class="link" d="M52 50 V86 M150 50 V86 M248 50 V86 M52 86 H248" />
+          <g class="box shared"><rect x="40" y="104" width="104" height="40" rx="10" /><text x="92" y="129">schémas Zod</text></g>
+          <g class="box shared"><rect x="156" y="104" width="104" height="40" rx="10" /><text x="208" y="129">jetons design</text></g>
+          <path class="link" d="M92 86 V104 M208 86 V104" />
+        </svg>
+        <p class="links"><a href="https://kauri-fit.ai">kauri-fit.ai ↗</a><span>accès réservé aux testeurs</span></p>
+      </aside>
+    </div>
+
+    <div class="gallery">
+      {
+        kauri.gallery.map((shot) => (
+          <figure>
+            <img src={shot.src} alt={shot.alt} width="1600" height="1000" loading="lazy" decoding="async" />
+          </figure>
+        ))
+      }
+    </div>
+    <p class="gallery-caption">Les cartes que Kauri affiche dans Claude, avec des données de démonstration.</p>
+  </div>
+</section>
+
+<script>
+  // Sans JavaScript ou avec « réduire les animations », la conversation reste affichée en entier.
+  const chat = document.querySelector<HTMLElement>('#kauri [data-chat]');
+  if (chat && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    chat.classList.add('armed');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          chat.classList.add('play');
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(chat);
+  }
+</script>
+
+<style>
+  .showcase { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; margin-top: 28px; }
+  .chat, .proof { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); min-width: 0; }
+  .chat { padding: 0 0 22px; overflow: hidden; background-image: radial-gradient(90% 70% at 0% 0%, color-mix(in oklab, var(--color-accent-from) 10%, transparent), transparent 60%); }
+  .chat-bar { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--color-line); font-size: 13px; color: var(--color-fg-2); }
+  .chat-dots { display: inline-flex; gap: 6px; }
+  .chat-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--color-raise); }
+  .chat-steps { list-style: none; margin: 0; padding: 20px 20px 0; display: grid; gap: 14px; }
+  .step p { font-size: 15px; line-height: 1.5; }
+  .step-user { justify-self: end; max-width: 80%; background: var(--color-raise); border-radius: var(--radius-lg) var(--radius-lg) 6px var(--radius-lg); padding: 12px 16px; }
+  .tool { display: inline-flex; align-items: center; gap: 8px; font: 600 12px var(--font-mono); color: var(--color-accent-from); background: color-mix(in oklab, var(--color-accent-from) 12%, var(--color-field)); border: 1px solid color-mix(in oklab, var(--color-accent-from) 35%, transparent); border-radius: 999px; padding: 6px 12px; }
+  .tool::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent-from); }
+  .step-assistant p { color: var(--color-fg); }
+  .cover { margin: 14px 0 0; }
+  img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--color-line); }
+  .cover img { box-shadow: var(--shadow-float); }
+
+  .chat.armed .step { opacity: 0; }
+  .chat.armed.play .step { animation: rise 560ms var(--ease-out) var(--t) both; }
+
+  .proof { padding: 24px; display: grid; gap: 14px; align-content: start; }
+  .numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .numbers div { background: var(--color-raise); border-radius: var(--radius-md); padding: 10px 12px; display: flex; flex-direction: column-reverse; }
+  .numbers dd { font: 700 24px/1 var(--font-display); letter-spacing: var(--tracking-display-tight); }
+  .numbers dt { margin-top: 4px; font-size: 12px; color: var(--color-fg-2); }
+  .numbers-foot { font-size: 12px; color: var(--color-fg-dim); }
+  h3 { font-size: 19px; letter-spacing: var(--tracking-display); margin-top: 4px; }
+  .credible { padding-left: 18px; display: grid; gap: 8px; font-size: 14px; }
+  .credible li::marker { color: var(--color-accent-from); }
+  .archi { width: 100%; max-width: 320px; height: auto; margin-inline: auto; }
+  .archi .box rect { fill: var(--color-raise); stroke: var(--color-line); }
+  .archi .shared rect { fill: color-mix(in oklab, var(--color-accent-from) 12%, var(--color-raise)); stroke: color-mix(in oklab, var(--color-accent-from) 40%, transparent); }
+  .archi text { fill: var(--color-fg); font: 600 12px var(--font-display); text-anchor: middle; }
+  .archi .link { fill: none; stroke: var(--color-fg-dim); stroke-width: 1.2; stroke-dasharray: 3 4; }
+  .links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; font-size: 14px; }
+  .links a { color: var(--color-accent-from); font-weight: 600; text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+  .links span { color: var(--color-fg-dim); font-size: 13px; }
+
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .gallery figure { margin: 0; }
+  .gallery-caption { margin-top: 10px; font-size: 13px; color: var(--color-fg-dim); }
+
+  @media (max-width: 900px) {
+    .showcase, .gallery { grid-template-columns: 1fr; }
+  }
+</style>
