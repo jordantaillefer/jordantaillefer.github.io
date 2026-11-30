@@ -22,6 +22,12 @@ describe('contenu du CV', () => {
     expect(freelance.missions[0].highlights.length).toBeGreaterThanOrEqual(5);
   });
 
+  it('Kauri a son bloc dans le parcours, sans marque tierce', () => {
+    expect(cv.product.mission.client).toMatch(/Kauri/);
+    expect(cv.product.mission.highlights.length).toBeGreaterThanOrEqual(3);
+    expect(JSON.stringify(cv.product)).not.toMatch(/strava|garmin|app store/i);
+  });
+
   it('pnpm et Turborepo sont deux tags distincts', () => {
     expect(cv.stack).toContain('pnpm');
     expect(cv.stack).toContain('Turborepo');
