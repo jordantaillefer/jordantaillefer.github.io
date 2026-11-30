@@ -18,10 +18,8 @@ test.describe('accueil', () => {
     expect(running).toBe(0);
   });
 
-  test('Kauri en tête avec lien', async ({ page }) => {
-    const first = page.locator('#projets [data-project]').first();
-    await expect(first).toHaveAttribute('data-project', 'kauri');
-    await expect(first.locator('a[href="https://kauri-fit.ai"]')).toBeAttached();
+  test('Smart Grocery ouvre les projets perso', async ({ page }) => {
+    await expect(page.locator('#projets [data-project]').first()).toHaveAttribute('data-project', 'smart-grocery');
   });
 
   test('contact', async ({ page }) => {

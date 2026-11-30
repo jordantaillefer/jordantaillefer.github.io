@@ -30,7 +30,12 @@ describe('contenus', () => {
   });
 
   it('Kauri ne cite aucune marque ou source de données tierce', () => {
-    expect(JSON.stringify(projects)).not.toMatch(/strava|garmin/i);
+    expect(JSON.stringify({ projects, site })).not.toMatch(/strava|garmin|app store/i);
+  });
+
+  it('la section Kauri a ses propres preuves, comme Pilote', () => {
+    expect(site.kauri.credibleBecause.length).toBeGreaterThanOrEqual(3);
+    expect(site.kauri.chat.length).toBeGreaterThanOrEqual(2);
   });
 
   it('pas de téléphone hors du CV', () => {
