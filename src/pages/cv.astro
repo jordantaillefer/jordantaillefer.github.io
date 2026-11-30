@@ -15,8 +15,9 @@ const [freelance, octo, excilys] = cv.experiences;
 
 // La mise en page est fixée feuille par feuille : la sidebar sombre court ainsi en
 // pleine hauteur sur les deux pages, et un test vérifie que rien ne déborde.
-const octoPage1 = octo.missions.slice(0, 2);
-const octoPage2 = octo.missions.slice(2);
+// Feuille 1 : Pilote et Kauri ; feuille 2 : OCTO et Excilys.
+// Kauri a son bloc dans la colonne principale : la sidebar ne liste que les autres projets.
+const sideProjects = projects.filter((project) => !project.featured);
 
 const figures = [
   { value: '9 ans', label: 'de développement fullstack, dont 4 chez OCTO Technology' },
@@ -91,10 +92,10 @@ const contacts = [
 
         <section class="job">
           <header class="job-head">
-            <h3>{octo.title} · {octo.company}</h3>
-            <p class="job-meta">{octo.period} · {octo.location}</p>
+            <h3>{cv.product.heading}</h3>
+            <p class="job-meta">{cv.product.period}</p>
           </header>
-          {octoPage1.map((mission) => <CvMission mission={mission} />)}
+          <CvMission mission={cv.product.mission} featured />
         </section>
       </main>
     </article>
@@ -110,15 +111,10 @@ const contacts = [
         <section>
           <h2>Projets perso</h2>
           {
-            projects.map((project) => (
+            sideProjects.map((project) => (
               <div class="side-project">
                 <b>{project.name}</b>
                 <span>{project.short}</span>
-                {project.id === 'kauri' && (
-                  <span class="muted">
-                    {snapshot.kauri.commits} commits · {snapshot.kauri.specs} specs · {snapshot.kauri.testFiles} fichiers de tests
-                  </span>
-                )}
                 {project.url && <a href={project.url}>{host(project.url)}</a>}
               </div>
             ))
@@ -139,10 +135,10 @@ const contacts = [
       <main class="sheet-main">
         <section class="job">
           <header class="job-head">
-            <h3>{octo.company} <span class="cont">(suite)</span></h3>
-            <p class="job-meta">{octo.period}</p>
+            <h3>{octo.title} · {octo.company}</h3>
+            <p class="job-meta">{octo.period} · {octo.location}</p>
           </header>
-          {octoPage2.map((mission) => <CvMission mission={mission} />)}
+          {octo.missions.map((mission) => <CvMission mission={mission} />)}
         </section>
 
         <section class="job">
@@ -226,7 +222,6 @@ const contacts = [
   .job + .job { margin-top: 4mm; }
   .job-head { margin-bottom: 2.5mm; }
   .job-head h3 { font-size: 11.5pt; letter-spacing: -0.02em; }
-  .cont { font-weight: 500; color: #6a7180; font-size: 9pt; }
   .job-meta { font-size: 8.3pt; color: #6a7180; margin-top: 1px; }
   .job :global(.mission + .mission) { margin-top: 1.5mm; }
 </style>

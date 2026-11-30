@@ -24,6 +24,25 @@ export const cv = {
   company: { name: 'EURL JORDAN TAILLEFER', siren: '994876902' },
   stack: ['TypeScript', 'React', 'Next.js', 'Remix', 'Node.js', 'Hono', 'tRPC', 'Prisma', 'PostgreSQL', 'Expo', 'Tailwind', 'Vitest', 'Playwright', 'pnpm', 'Turborepo'],
   ai: ['Claude Code', 'Agents en parallèle', 'Git worktrees', 'Skills · hooks · MCP', 'Revues IA'],
+  // Kauri, mon produit : mêmes textes que le site (site.kauri), sans marque tierce ni fonctionnalité non annoncée.
+  product: {
+    heading: 'Projet perso · Mon produit',
+    period: 'Depuis mai 2026',
+    mission: {
+      client: 'Kauri · un coach sportif dans Claude',
+      period: 'mai 2026 → aujourd’hui',
+      context:
+        "Un serveur MCP qui transforme Claude en coach sportif : l'IA conçoit et adapte le programme, Kauri calcule, garde l'historique et affiche des cartes interactives dans la conversation. Un site et une app iPhone, en test sur TestFlight, servent à faire les séances.",
+      role: 'Refait de zéro depuis mai 2026.',
+      highlights: [
+        "Aucun modèle d'IA appelé : le code calcule la charge, la progression et les cibles, l'IA de l'utilisateur écrit la lecture des chiffres.",
+        'Plus de 9 000 tests automatisés, 99 % des instructions de l’API couvertes.',
+        'Chaque fonctionnalité passe par une spec, un plan, des sous-agents Claude Code relus à chaque tâche, puis une revue avant la PR.',
+        'Monorepo TypeScript : API Hono, web React 19, mobile Expo, schémas Zod et jetons de design partagés ; CI et déploiement à chaque merge.',
+      ],
+      stack: ['MCP', 'Hono', 'Prisma', 'PostgreSQL', 'React 19', 'Expo', 'TypeScript'],
+    } satisfies Mission,
+  },
   experiences: [
     {
       company: 'Freelance',

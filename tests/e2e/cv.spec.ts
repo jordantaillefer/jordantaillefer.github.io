@@ -61,3 +61,8 @@ test('les contacts ont leurs icônes', async ({ page }) => {
   await page.goto('/cv');
   await expect(page.locator('.contact li svg')).toHaveCount(5);
 });
+
+test('Kauri figure dans le parcours, en première page', async ({ page }) => {
+  await page.goto('/cv');
+  await expect(page.locator('.sheet').first().locator('.sheet-main')).toContainText('Kauri');
+});
