@@ -7,8 +7,8 @@ test.beforeEach(async ({ page }) => {
 
 test('le hero porte le positionnement', async ({ page }) => {
   const h1 = page.locator('h1');
-  await expect(h1).toContainText('Je pense le produit');
-  await expect(h1).toContainText("L'IA accélère le reste");
+  await expect(h1).toContainText("L'IA comme partenaire");
+  await expect(h1).toContainText('La qualité comme exigence');
 });
 
 test('un seul bouton à dégradé dans le hero', async ({ page }) => {

@@ -106,7 +106,7 @@ Jordan a beaucoup aimé cette idée et l'a validée. Le logo est un monogramme J
      - +1 423 / −6 087 lignes, 256 fichiers, **1 journée** au lieu d'un chantier XL de plusieurs semaines, zéro régression avant la MEP.
      - Les E2E sont restés verts parce qu'ils testent les interactions utilisateur, pas les classes CSS.
    - Format visuel : des avant/après chiffrés, dans l'esprit du bilan PIL-1822 mais avec les tokens du portfolio.
-   - Une mention brève de l'**IA dans le produit** : l'assistant IA (Albert) qui répond à partir du centre d'aide, ses accès gérés en base, et la mesure d'usage dans Matomo.
+   - Une mention brève de l'**IA dans le produit** : l'assistant IA (Albert) qui répond à partir du centre d'aide, et la mesure d'usage dans Matomo.
 
 3. **Méthode : « Augmenté, pas automatisé. »**
    - Le **vrai pipeline de Jordan**, tel qu'il le décrit dans son post LinkedIn, en 9 étapes :
@@ -130,7 +130,7 @@ Jordan a beaucoup aimé cette idée et l'a validée. Le logo est un monogramme J
    - **La nuance est assumée** : ces outils perso sont en partie du vibe coding, et Jordan le dit lui-même. Le message est « je sais quand vibe coder (un outil perso) et quand pas (la prod pour l'État) ». *Validé par Jordan.*
 
 5. **Projets perso**
-   - **Kauri** en tête : une plateforme d'entraînement multisport (muscu, course, vélo, natation) sur web et mobile, alimentée par Strava et Garmin. Monorepo Turborepo, API Hono + Prisma en CQRS, web Vite/React, mobile Expo, schémas Zod et design tokens partagés. 927 commits, 24 specs, 36 plans, 236 fichiers de tests.
+   - **Kauri** en tête : une plateforme d'entraînement multisport (muscu, course, vélo, natation) sur web et mobile. Monorepo Turborepo, API Hono + Prisma en CQRS, web Vite/React, mobile Expo, schémas Zod et design tokens partagés. 927 commits, 24 specs, 36 plans, 236 fichiers de tests.
    - Puis Roue des noms (Next.js 15, style DSFR sans bibliothèque) et Billable (SaaS de temps et de facturation pour freelances). Voir « Sélection des projets ».
    - Les dossiers de test (`initial-template`, `poc-gif-playwright`, `template-remix-v2`, etc.) sont exclus.
 
